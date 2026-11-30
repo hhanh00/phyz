@@ -962,3 +962,126 @@ class TwoRoutes(Scene):
         self.add(pair(3.6,1.25,0,'at the bright spot','routes equally long: arrows match','together: length 2, chance 4',ORANGE),
                  pair(3.6,-1.55,PI,'at the dark spot','B half a wavelength longer: arrows opposite','together: length 0, chance 0',INK))
         self.add(label('Each route alone would give length 1, chance 1. Adding chances would always give 2.',0,-3.75,21,MUTED,width=14.5))
+
+
+class PatternOnString(Scene):
+    def construct(self):
+        heading(self,'A mode: every point swings alike, each a little later','One mode on a string, and the height of three of its points as time passes')
+        y0,A,lam=1.15,0.7,4.0
+        k=2*np.pi/lam
+        wave=lambda shift:ParametricFunction(lambda x:np.array([x,y0+A*np.cos(k*(x+1-shift)),0]),t_range=[-7,7,0.02])
+        self.add(Line([-7,y0,0],[7,y0,0],color='#b8c6d4',stroke_width=2),
+                 wave(0.45).set_stroke(color='#9db8e8',width=3),
+                 wave(0).set_stroke(color=BLUE,width=5))
+        for x,name,c in [(-1,'A',ORANGE),(0,'B',TEAL),(1,'C',PURPLE)]:
+            y=y0+A*np.cos(k*(x+1))
+            self.add(Line([x,y0-A,0],[x,y0+A,0],color=c,stroke_width=2),
+                     Line([x-0.12,y0-A,0],[x+0.12,y0-A,0],color=c,stroke_width=2),Line([x-0.12,y0+A,0],[x+0.12,y0+A,0],color=c,stroke_width=2),
+                     Dot([x,y,0],color=c,radius=0.11),label(name,x+0.28,y0-A-0.28,24,c))
+        self.add(Line([-5,y0+A+0.3,0],[-1,y0+A+0.3,0],color=MUTED,stroke_width=2),
+                 Line([-5,y0+A+0.2,0],[-5,y0+A+0.4,0],color=MUTED,stroke_width=2),Line([-1,y0+A+0.2,0],[-1,y0+A+0.4,0],color=MUTED,stroke_width=2),
+                 label('one wavelength',-3,y0+A+0.55,20,MUTED),
+                 arrow((3.6,y0+A+0.35),(5.4,y0+A+0.35),BLUE),label('the wave moves this way',4.5,y0+A+0.68,20,BLUE),
+                 label('now',-6.4,y0-A-0.3,20,BLUE),label('a moment later',-5.3,y0-A-0.62,20,'#7f9fd6'))
+        ax=axes_at(-1.4,-2.05,8.4,1.5,(0,2,1),(-1.2,1.2,1))
+        self.add(ax,label('height',-6.3,-1.35,20,MUTED),label('time',3.2,-2.3,20,MUTED))
+        for ph,c,text,yy in [(0,ORANGE,'at A',-1.45),(0.25,TEAL,'at B: a quarter of a swing later',-2.05),(0.5,PURPLE,'at C: half a swing later',-2.65)]:
+            self.add(ax.plot(lambda t,ph=ph:np.cos(2*np.pi*(t-ph)),x_range=[0,2,0.01],color=c,stroke_width=4),
+                     label(text,5.35,yy,20,c,width=3.6))
+        self.add(label('Each point goes up and down by the same amount, the same number of times a second. Only the timing differs from point to point.',0,-3.7,22,MUTED,width=14.5))
+
+
+class RingPatterns(Scene):
+    def construct(self):
+        heading(self,'Only wavelengths that fit the box are modes','A stretch of space with its two ends joined, drawn as a circle with a wave along it')
+        R,a=1.75,0.3
+        def lap(cx,cy,n,shift,color,width,op=1.0):
+            return ParametricFunction(lambda th:np.array([cx+(R+a*np.cos(n*th+shift))*np.sin(th),cy+(R+a*np.cos(n*th+shift))*np.cos(th),0]),
+                                      t_range=[0,2*np.pi,0.005]).set_stroke(color=color,width=width,opacity=op)
+        for cx,n,title,c in [(-3.9,6,'6 wavelengths fit',TEAL),(3.9,6.5,'6½ wavelengths: no fit',ORANGE)]:
+            cy=-0.35
+            self.add(Circle(radius=R,color='#b8c6d4',stroke_width=2).move_to([cx,cy,0]))
+            self.add(Line([cx,cy+R-0.5,0],[cx,cy+R+0.5,0],color=MUTED,stroke_width=2),label('join',cx,cy+R+0.72,18,MUTED))
+            self.add(Arc(radius=R+0.78,start_angle=np.radians(78),angle=np.radians(-50),color=MUTED,stroke_width=3).move_arc_center_to([cx,cy,0]).add_tip(tip_length=0.2,tip_width=0.2))
+            self.add(label(title,cx,2.35,26,c))
+            if n==6:
+                self.add(lap(cx,cy,n,0,BLUE,5))
+                self.add(label('The wave coming back in matches\nthe wave setting out.',cx,-2.85,21,INK),
+                         label('The wave agrees with itself at the join.',cx,-3.55,21,TEAL,width=6.8))
+            else:
+                self.add(lap(cx,cy,n,np.pi,PURPLE,3.5,0.85),lap(cx,cy,n,0,BLUE,5))
+                self.add(label('setting out',cx-0.45,cy+0.3,19,BLUE),label('coming back in',cx+0.3,cy-0.3,19,PURPLE))
+                self.add(label("The wave coming back in is the\nopposite of the wave setting out.",cx,-2.85,21,INK),
+                         label('It disagrees with itself, so it is not a mode.',cx,-3.55,21,ORANGE,width=6.8))
+
+
+class PatternIsSpring(Scene):
+    def construct(self):
+        heading(self,'One shape is an oscillator','The amount q of one shape of the string, a weight on a spring, and the arrow that describes both')
+        y0,A=0.2,1.0
+        for y in (y0+A,y0-A):
+            self.add(DashedLine([-7.0,y,0],[1.6,y,0],color='#c6d2de',stroke_width=2,dash_length=0.12))
+        self.add(Line([-7.0,y0,0],[1.6,y0,0],color='#b8c6d4',stroke_width=2))
+        # panel 1: a shape swinging in place, at three moments
+        k=2*np.pi/2.6
+        xa=-4.6
+        qv=0.54*A
+        for amp,op,w in [(A,0.35,3),(-A,0.35,3),(qv,1.0,5)]:
+            self.add(ParametricFunction(lambda x,amp=amp:np.array([x,y0+amp*np.cos(k*(x-xa)),0]),t_range=[-7.0,-2.0,0.02]).set_stroke(color=BLUE,width=w,opacity=op))
+        ya=y0+qv
+        self.add(Line([xa,y0,0],[xa,ya,0],color=ORANGE,stroke_width=4),Dot([xa,ya,0],color=ORANGE,radius=0.1),
+                 label('q',xa-0.3,(y0+ya)/2,24,ORANGE),
+                 Arrow([xa+0.3,ya-0.25,0],[xa+0.3,ya+0.3,0],buff=0,color=ORANGE,stroke_width=4,max_tip_length_to_length_ratio=0.4),
+                 label('one shape, swinging in place',-4.6,2.4,22,BLUE))
+        # panel 2: weight on a spring
+        xs=0.2
+        top=y0+A+0.75
+        pts=[[xs,top,0]]+[[xs+(0.22 if i%2 else -0.22),top-0.12-(top-0.12-(ya+0.25))*i/11,0] for i in range(1,11)]+[[xs,ya+0.25,0]]
+        self.add(Line([xs-0.6,top,0],[xs+0.6,top,0],color=INK,stroke_width=5),VMobject(color=MUTED,stroke_width=3).set_points_as_corners(pts),
+                 Square(side_length=0.5,stroke_color=ORANGE,fill_color=ORANGE,fill_opacity=0.85).move_to([xs,ya,0]),
+                 Arrow([xs+0.5,ya-0.25,0],[xs+0.5,ya+0.3,0],buff=0,color=ORANGE,stroke_width=4,max_tip_length_to_length_ratio=0.4),
+                 label('a weight on a spring',xs,2.4,22,INK))
+        self.add(Line([1.9,y0,0],[1.9,y0+A,0],color=MUTED,stroke_width=2),Line([1.78,y0,0],[2.02,y0,0],color=MUTED,stroke_width=2),Line([1.78,y0+A,0],[2.02,y0+A,0],color=MUTED,stroke_width=2),
+                 label('amplitude\nof the wave',2.85,y0+A/2,19,MUTED))
+        self.add(label('The shape keeps its place and its size q swings, as the weight does, between the same two heights.',-2.7,-1.6,21,MUTED,width=8.6))
+        # panel 3: the arrow
+        c=np.array([5.4,y0,0]); ang=np.radians(55)
+        self.add(Circle(radius=A,color='#b8c6d4',stroke_width=2).move_to(c),
+                 Line(c+[-A-0.25,0,0],c+[A+0.25,0,0],color='#c6d2de',stroke_width=2),Line(c+[0,-A-0.25,0],c+[0,A+0.25,0],color='#c6d2de',stroke_width=2),
+                 Arrow(c,c+[A*np.cos(ang),A*np.sin(ang),0],buff=0,color=PURPLE,stroke_width=7,max_tip_length_to_length_ratio=0.22),
+                 Arc(radius=A+0.4,start_angle=np.radians(40),angle=np.radians(-60),color=PURPLE,stroke_width=3).move_arc_center_to(c).add_tip(tip_length=0.2,tip_width=0.2),
+                 label("the shape's arrow",5.4,2.4,22,PURPLE),
+                 label('It turns once for every swing.\nIts length is the amplitude of the wave.',5.4,-1.75,20,PURPLE,width=4.4))
+        self.add(label('One arrow describes the shape, as one arrow described the oscillator in chapter 3. The energy goes as the square of its length.',0,-3.1,22,MUTED,width=14.5))
+
+
+class TwoShapesMakeTravellingWave(Scene):
+    def construct(self):
+        heading(self,'Two shapes out of step make a travelling wave','At three moments: the cos kx shape, the sin kx shape a quarter of a swing behind, and their sum')
+        A=0.42; lam=2.4; k=2*np.pi/lam
+        cols=[(-4.3,'the cos kx shape',BLUE),(0.45,'the sin kx shape',TEAL),(5.2,'their sum',INK)]
+        w=3.6
+        for cx,t,c in cols:
+            self.add(label(t,cx,2.4,22,c))
+        self.add(label('+',-1.93,2.4,30,MUTED),label('=',2.83,2.4,30,MUTED))
+        rows=[(0.0,1.55,'start'),(np.pi/4,-0.05,'an eighth\nof a swing later'),(np.pi/2,-1.65,'a quarter\nof a swing later')]
+        for wt,yc,tag in rows:
+            self.add(label(tag,-7.15,yc,17,MUTED,width=1.4))
+            qc,qs=A*np.cos(wt),A*np.sin(wt)
+            for (cx,_,c),f,size in [(cols[0],np.cos,qc),(cols[1],np.sin,qs),(cols[2],None,None)]:
+                x0=cx-w/2
+                for y in (yc+A,yc-A):
+                    self.add(DashedLine([x0,y,0],[x0+w,y,0],color='#c6d2de',stroke_width=1.5,dash_length=0.1))
+                self.add(Line([x0,yc,0],[x0+w,yc,0],color='#b8c6d4',stroke_width=1.5))
+                if f is not None:
+                    self.add(ParametricFunction(lambda x,f=f,x0=x0:np.array([x,yc+A*f(k*(x-x0)),0]),t_range=[x0,x0+w,0.02]).set_stroke(color=c,width=2,opacity=0.25))
+                    self.add(ParametricFunction(lambda x,f=f,x0=x0,s=size:np.array([x,yc+s*f(k*(x-x0)),0]),t_range=[x0,x0+w,0.02]).set_stroke(color=c,width=5))
+                    self.add(label('size %.2f' % (size/A) if abs(size/A-round(size/A))>1e-6 else 'size %d' % round(size/A),cx,yc-A-0.28,16,c))
+                else:
+                    self.add(ParametricFunction(lambda x,x0=x0,wt=wt:np.array([x,yc+A*np.cos(k*(x-x0)-wt),0]),t_range=[x0,x0+w,0.02]).set_stroke(color=c,width=5))
+                    xc=x0+wt/k
+                    self.add(Dot([xc,yc+A,0],color=ORANGE,radius=0.09))
+                    self.add(DashedLine([x0,yc+A+0.12,0],[x0,yc-A-0.12,0],color=ORANGE,stroke_width=1.5,dash_length=0.08))
+        self.add(Arrow([5.2-w/2+0.05,-2.45,0],[5.2-w/2+lam/4+0.25,-2.45,0],buff=0,color=ORANGE,stroke_width=4,max_tip_length_to_length_ratio=0.3),
+                 label('the crest moves right',5.2,-2.85,18,ORANGE))
+        self.add(label('Each shape swings in place. The cos kx shape shrinks while the sin kx shape grows, a quarter of a swing behind it. Their sum keeps its full size, and its crest moves to the right.',0,-3.65,21,MUTED,width=14.5))

@@ -6,7 +6,7 @@ The chapter itself is [The Dirac Equation](dirac-equation.md), chapter 6. Sectio
 
 ## 1. The general solution
 
-The next chapter starts from one formula, which collects the solutions of [section 4](#_4-a-moving-electron) and of the positron section of [Fields and Quanta](qft.md#from-a-negative-energy-to-a-positron).
+The next chapter starts from one formula, which collects the solutions of [section 4](#_4-a-moving-electron) and of the positron section of [Fields and Quanta](electron-field.md#_5-what-the-step-adds-the-positron).
 
 **Names for the solutions.** For each momentum there are four solutions, as at rest. Physicists write the two positive-energy columns as $u_1(p)$ and $u_2(p)$, and the two negative-energy columns as $v_1(p)$ and $v_2(p)$. The number says which entry of the larger pair is filled: 1 for its spin-up entry and 2 for its spin-down entry. Chapter 6's example, $(1, 0, r, 0)$, is $u_1$.
 
@@ -60,7 +60,7 @@ The $x$ in $\psi(x)$ now stands for the time and the position together. Here is 
 
 The factor $1/\sqrt{2E_p}$ and the $(2\pi\hbar)^3$ are conventions that shorten later formulas. For example, if only $a_1(p)$ is different from zero, and only for one momentum, the state is chapter 6's moving electron.
 
-**The second term.** Its wave is $e^{+ip\cdot x/\hbar}$, with the phase turning the other way. Read on its own, it has energy $-E_p$ and momentum $-\mathbf p$. [Fields and Quanta](qft.md#from-a-negative-energy-to-a-positron) turned such a wave into a positron with energy $+E_p$ and momentum $+\mathbf p$. So the $\mathbf p$ in $v_s(p)$ names the positron's momentum. The label $s$ is different. It still names which entry is filled, so $v_1$ goes with a spin-down positron, as in the table in that section.
+**The second term.** Its wave is $e^{+ip\cdot x/\hbar}$, with the phase turning the other way. Read on its own, it has energy $-E_p$ and momentum $-\mathbf p$. [Fields and Quanta](electron-field.md#_5-what-the-step-adds-the-positron) turned such a wave into a positron with energy $+E_p$ and momentum $+\mathbf p$. So the $\mathbf p$ in $v_s(p)$ names the positron's momentum. The label $s$ is different. It still names which entry is filled, so $v_1$ goes with a spin-down positron, as in the table in that section.
 
 **Why a star on the $b$.** The coefficients $a_s(p)$ and $b_s^*(p)$ are ordinary numbers here, fixed by how the state starts out, and for now $b_s^*$ is only a name for one of them. The next chapter turns them into operators, as chapter 3 turned the spring's position and momentum into operators that step up and down the rungs. There $a_s(p)$ removes an electron, and $b_s^*(p)$ becomes $\hat b_s^\dagger(p)$, which creates a positron, as chapter 5's section 10 promised for the negative-energy waves. We write the star now so that the formula keeps its shape then.
 
@@ -326,7 +326,7 @@ In this representation, pure rotations give unitary component matrices and pure 
 <details>
 <summary>The calculation: checking the conjugate solution on the two pairs</summary>
 
-The positron section of [Fields and Quanta](qft.md#from-a-negative-energy-to-a-positron) starts from a negative-energy solution. This box runs the same map the other way, from a positive-energy solution to a negative-energy one. Applying the map twice gives back the start, so the two directions say the same thing.
+The positron section of [Fields and Quanta](electron-field.md#_5-what-the-step-adds-the-positron) starts from a negative-energy solution. This box runs the same map the other way, from a positive-energy solution to a negative-energy one. Applying the map twice gives back the start, so the two directions say the same thing.
 
 This box sets $c = 1$ and uses the short form of the equation from [chapter 5's last section](relativistic-qm.md#_11-the-notation-later-chapters-use), with $\gamma^0 = \beta$ and $\gamma^i = \beta\alpha_i$. The spin matrices are written $\sigma_1, \sigma_2, \sigma_3$ for $\hat S, \hat Y, \hat Z$. The fixed matrix is $\eta = i\gamma^2$, and the operation $\psi_c = \eta\,\psi^*$ is called **charge conjugation**.
 

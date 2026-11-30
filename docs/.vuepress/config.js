@@ -47,6 +47,7 @@ export default {
         text: 'Quantum Fields',
         children: [
           { text: 'Fields and Quanta', link: '/qft.html' },
+          { text: "The Electron's Field", link: '/electron-field.html' },
           { text: 'Action and Lagrangians', link: '/qft-action.html' },
           { text: 'Field Quantization', link: '/field-quantization.html' },
         ],
@@ -109,6 +110,7 @@ export default {
       { text: 'Relativistic QM', link: '/relativistic-qm.html' },
       { text: 'Dirac Equation', link: '/dirac-equation.html' },
       { text: 'Fields and Quanta', link: '/qft.html' },
+      { text: "The Electron's Field", link: '/electron-field.html' },
       { text: 'Action and Lagrangians', link: '/qft-action.html' },
       { text: 'Field Quantization', link: '/field-quantization.html' },
       { text: 'Quantum Electrodynamics', link: '/qed.html' },

@@ -196,9 +196,9 @@ For the mode description, replace each amplitude and its complex conjugate by a 
 
 $$a(p) \to \hat a(p), \qquad a^*(p) \to \hat a^\dagger(p),$$
 
-The adjoint $\dagger$ replaces complex conjugation. This is the step used for the Dirac field on the [Fields and Quanta page](qft.md#the-promotion).
+The adjoint $\dagger$ replaces complex conjugation. This is the step used for the Dirac field on the [Fields and Quanta page](fields-reference.md#the-promotion).
 
-[First quantization](first-quantization.md) quantized a classical particle. Here we quantize a classical field, so “second quantization” does not mean quantizing the same object twice. A real scalar has one independent operator family. A charged field has a separate antiparticle family, like the $b$-operators in the [Fields and Quanta promotion](qft.md#the-promotion).
+[First quantization](first-quantization.md) quantized a classical particle. Here we quantize a classical field, so “second quantization” does not mean quantizing the same object twice. A real scalar has one independent operator family. A charged field has a separate antiparticle family, like the $b$-operators in the [Fields and Quanta promotion](fields-reference.md#the-promotion).
 
 Equivalently, promote the canonical variables at every point: $\phi(\mathbf x)\to\hat\phi(\mathbf x)$ and $\pi(\mathbf x)\to\hat\pi(\mathbf x)$. The field becomes
 
@@ -206,7 +206,7 @@ $$\hat\phi(x) = \int \frac{d^3p}{(2\pi\hbar)^3}\,\frac{\hbar}{\sqrt{2E_p}}\left[
 
 The conjugate momentum is $\hat\pi=\dot{\hat\phi}$. Taking the adjoint swaps the two terms, so $\hat\phi^\dagger=\hat\phi$, the operator counterpart of a real field.
 
-Strictly, $\hat\phi(x)$ is an operator-valued distribution. Integrating it against a suitable smooth function gives a well-defined operator, as explained in [Fields and Quanta](qft.md#second-quantization).
+Strictly, $\hat\phi(x)$ is an operator-valued distribution. Integrating it against a suitable smooth function gives a well-defined operator, as explained in [Fields and Quanta](fields-reference.md#second-quantization).
 
 ## The canonical commutator
 
@@ -216,7 +216,7 @@ $$[\hat\phi(t, \mathbf x), \hat\pi(t, \mathbf x')] = i\hbar\,\delta^3(\mathbf x 
 
 Both operators refer to the same time. This is the **equal-time canonical commutator**. The delta function is the continuous counterpart of a Kronecker delta: field and momentum variables at distinct points commute.
 
-[Heisenberg evolution](qft.md#choosing-a-picture) determines commutators at other times; we do not impose this same formula for arbitrary pairs of times.
+[Heisenberg evolution](fields-reference.md#choosing-a-picture) determines commutators at other times; we do not impose this same formula for arbitrary pairs of times.
 
 This commutator is a quantization postulate. Following the [Action page](qft-action.md), we can also obtain it by applying the correspondence rule $\{\cdot,\cdot\}\to\tfrac1{i\hbar}[\cdot,\cdot]$ to the classical Poisson bracket $\{\phi(\mathbf x),\pi(\mathbf x')\}=\delta^3(\mathbf x-\mathbf x')$. Once we impose it, the mode-operator commutators follow.
 
@@ -276,7 +276,7 @@ Each oscillator contributes a vacuum energy $\tfrac12E_p$. Summing over infinite
 
 With this mode normalization, the remaining energy is $E_p$ times the occupation number of each mode.
 
-A state $|n_p\rangle$ with $n_p$ quanta in one mode has energy $E_pn_p$ above the vacuum. Applying $\hat a^\dagger(p)$ adds $E_p$; applying $\hat a(p)$ removes it. This verifies the creation and annihilation interpretation introduced in [Fields and Quanta](qft.md#the-promotion).
+A state $|n_p\rangle$ with $n_p$ quanta in one mode has energy $E_pn_p$ above the vacuum. Applying $\hat a^\dagger(p)$ adds $E_p$; applying $\hat a(p)$ removes it. This verifies the creation and annihilation interpretation introduced in [Fields and Quanta](fields-reference.md#the-promotion).
 
 ## Creation of particles
 
@@ -292,7 +292,7 @@ Each operator changes only its own occupation number, with the normalization fac
 
 $$\hat a(p)\,\lvert n_p\rangle = \sqrt{n_p}\;\lvert n_p-1\rangle, \qquad \hat a^\dagger(p)\,\lvert n_p\rangle = \sqrt{n_p+1}\;\lvert n_p+1\rangle,$$
 
-Every other mode remains unchanged. Since the creation operators commute, exchanging their order leaves the state unchanged. The particles are therefore **bosons**, with symmetric multiparticle states. This matches the scalar entry in the [field table](qft.md#fields). We will use anticommutators for the spinor field below.
+Every other mode remains unchanged. Since the creation operators commute, exchanging their order leaves the state unchanged. The particles are therefore **bosons**, with symmetric multiparticle states. This matches the scalar entry in the [field table](fields-reference.md#fields). We will use anticommutators for the spinor field below.
 
 ### Building states one quantum at a time
 
@@ -312,7 +312,7 @@ The real scalar has one operator family and particles that are their own antipar
 
 ## The spinor field
 
-The [Fields and Quanta page](qft.md#the-promotion) introduced two Dirac-field operator families, $\hat a_s(p)$ and $\hat b_s(p)$, with spin label $s=1,2$. To quantize them, we must choose their algebra. The free Hamiltonian makes the consequence of that choice explicit.
+The [Fields and Quanta page](fields-reference.md#the-promotion) introduced two Dirac-field operator families, $\hat a_s(p)$ and $\hat b_s(p)$, with spin label $s=1,2$. To quantize them, we must choose their algebra. The free Hamiltonian makes the consequence of that choice explicit.
 
 The [general Dirac solution](dirac-reference.md#_1-the-general-solution) has two positive-frequency spinors $u_s(p)$ and two negative-frequency spinors $v_s(p)$ per momentum. Replace their coefficients by operators:
 
@@ -320,7 +320,7 @@ $$\hat\psi(x) = \int \frac{d^3p}{(2\pi\hbar)^3}\,\frac{1}{\sqrt{2E_p}} \sum_{s=1
 
 The Dirac adjoint is $\hat{\bar\psi}=\hat\psi^\dagger\gamma^0$. Unlike a real scalar, this field is not Hermitian; it has distinct particle and antiparticle operator families.
 
-The negative-frequency term contains $\hat b^\dagger$. As the [mode analysis in Fields and Quanta](qft.md#fields) explains, this term raises the state's energy by $E_p$. It implements the [negative-energy solutions](qft.md#from-a-negative-energy-to-a-positron).
+The negative-frequency term contains $\hat b^\dagger$. As the [mode analysis in Fields and Quanta](fields-reference.md#fields) explains, this term raises the state's energy by $E_p$. It implements the [negative-energy solutions](electron-field.md#_5-what-the-step-adds-the-positron).
 
 Substitute the expansion into the free Dirac Hamiltonian. Integrate the plane waves and use the spinor orthogonality relations. Before reordering the operators, the result is
 
@@ -348,7 +348,7 @@ This is the **Pauli exclusion principle**. A mode includes both momentum and spi
 
 **Antisymmetric states.** Interchanging two creation operators gives $\hat a^\dagger(p)\hat a^\dagger(q)|0\rangle=-\hat a^\dagger(q)\hat a^\dagger(p)|0\rangle$. The multiparticle state changes sign under exchange, giving Fermi–Dirac statistics.
 
-For scalars, commuting operators gave symmetric states. For spinors, anticommuting operators give antisymmetric states. These examples illustrate the spin–statistics relation in the [field table](qft.md#fields); we state the general theorem without proof because a derivation requires a longer treatment of relativistic locality and the Hilbert-space assumptions.
+For scalars, commuting operators gave symmetric states. For spinors, anticommuting operators give antisymmetric states. These examples illustrate the spin–statistics relation in the [field table](fields-reference.md#fields); we state the general theorem without proof because a derivation requires a longer treatment of relativistic locality and the Hilbert-space assumptions.
 
 ![Commuting creation operators allow repeated boson occupation. Anticommuting fermion creation operators square to zero, giving at most one quantum per momentum-and-spin mode.](./manim/boson-fermion-occupancy.png)
 

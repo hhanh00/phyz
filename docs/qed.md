@@ -33,7 +33,7 @@ We use natural units, $\hbar=c=1$, and metric $g_{\mu\nu}=\operatorname{diag}(1,
 
 The foundational distinction between spacetime labels and field-value spaces
 appears in [Quantum Field Theory: Fields and Quanta §Spacetime, components,
-and value spaces](qft.md#spacetime-components-and-value-spaces). QED brings
+and value spaces](fields-reference.md#spacetime-components-and-value-spaces). QED brings
 several of those objects together, so the following recap collects the
 notation used most often in this chapter.
 

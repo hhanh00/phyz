@@ -55,7 +55,7 @@ This is the **Euler–Lagrange equation for a field**. The particle's time deriv
 
 **Build Lorentz invariance into the action.** If $\mathcal L$ is a Lorentz scalar, then $S=\int d^4x\,\mathcal L$ has the same value in every inertial frame. Its stationary configurations therefore satisfy covariant field equations.
 
-For the scalar, vector, and spinor fields in the [Fields section](qft.md#fields), we will use the simplest standard free-field densities: $\tfrac12(\partial_\mu\phi)(\partial^\mu\phi)-\tfrac{m^2}{2\hbar^2}\phi^2$, $-\tfrac14F^{\mu\nu}F_{\mu\nu}$, and $\bar\psi(i\hbar\gamma^\mu\partial_\mu-m)\psi$. Their variations give the Klein–Gordon, source-free Maxwell, and Dirac equations.
+For the scalar, vector, and spinor fields in the [Fields section](fields-reference.md#fields), we will use the simplest standard free-field densities: $\tfrac12(\partial_\mu\phi)(\partial^\mu\phi)-\tfrac{m^2}{2\hbar^2}\phi^2$, $-\tfrac14F^{\mu\nu}F_{\mu\nu}$, and $\bar\psi(i\hbar\gamma^\mu\partial_\mu-m)\psi$. Their variations give the Klein–Gordon, source-free Maxwell, and Dirac equations.
 
 To construct the Hamiltonian, follow [Classical Mechanics §6](classical-mechanics.md#_6-the-energy-moves-the-state). Define the momentum density conjugate to the field, $\pi(t,\mathbf x)=\partial\mathcal L/\partial\dot\phi$, and take the Legendre transform:
 
@@ -63,7 +63,7 @@ $$\mathcal{H} = \pi\,\dot\phi - \mathcal{L}, \qquad H = \int d^3x\;\mathcal{H},$
 
 The spatial integral is the total Hamiltonian; after quantization it becomes the operator $\hat H$.
 
-**The Hamiltonian uses a chosen time coordinate.** As discussed in the [Fields section](qft.md#fields), a state specifies the whole system at one instant. Defining that instant chooses a slicing of spacetime, and $\pi=\partial\mathcal L/\partial\dot\phi$ uses that frame's time derivative.
+**The Hamiltonian uses a chosen time coordinate.** As discussed in the [Fields section](fields-reference.md#fields), a state specifies the whole system at one instant. Defining that instant chooses a slicing of spacetime, and $\pi=\partial\mathcal L/\partial\dot\phi$ uses that frame's time derivative.
 
 A boosted observer uses different time slices and hence different functions $(\phi,\pi)$ to describe the same field history. The covariant action and field equations remain valid. The Hamiltonian formulation expresses their evolution relative to the chosen frame.
 
@@ -83,7 +83,7 @@ A field history traces a curve through state space. For a well-posed evolution p
 
 The Hamiltonian has two related roles. It is the **energy**, conserved when there is no explicit time dependence. It also **generates time translations** through Hamilton's equations. Noether's theorem connects these roles: every continuous symmetry of the action carries a conserved quantity, and time-translation symmetry gives the conserved energy. The same theorem later supplies the conserved charge of [QED](qed.md).
 
-After quantization, Heisenberg evolution takes the form $\hat\phi(t)=e^{i\hat Ht/\hbar}\hat\phi(0)e^{-i\hat Ht/\hbar}$ from the [Fields section](qft.md#fields). This is the operator version of classical Hamiltonian evolution.
+After quantization, Heisenberg evolution takes the form $\hat\phi(t)=e^{i\hat Ht/\hbar}\hat\phi(0)e^{-i\hat Ht/\hbar}$ from the [Fields section](fields-reference.md#fields). This is the operator version of classical Hamiltonian evolution.
 
 **Quantization also changes the algebra.** [Classical Mechanics §7](classical-mechanics.md#_7-how-anything-changes-the-poisson-bracket) expressed evolution through the Poisson bracket, $\dot F=\{F,H\}$ for an observable with no explicit time dependence. [First Quantization](first-quantization.md) introduced its canonical quantum replacement, $\{\cdot,\cdot\}\to[\hat{\cdot},\hat{\cdot}]/(i\hbar)$, giving $[\hat x,\hat p]=i\hbar$.
 
