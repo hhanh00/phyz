@@ -50,6 +50,7 @@ export default {
           { text: "The Electron's Field", link: '/electron-field.html' },
           { text: 'Action and Lagrangians', link: '/qft-action.html' },
           { text: 'Field Quantization', link: '/field-quantization.html' },
+          { text: 'Recap: From F = ma to QFT', link: '/recap-qft.html' },
         ],
       },
       {
@@ -113,6 +114,7 @@ export default {
       { text: "The Electron's Field", link: '/electron-field.html' },
       { text: 'Action and Lagrangians', link: '/qft-action.html' },
       { text: 'Field Quantization', link: '/field-quantization.html' },
+      { text: 'Recap: From F = ma to QFT', link: '/recap-qft.html' },
       { text: 'Quantum Electrodynamics', link: '/qed.html' },
       { text: 'From Lagrangian to Experiment', link: '/lagrangian-to-experiment.html' },
       { text: 'Perturbation Theory', link: '/perturbation-theory.html' },
