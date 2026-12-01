@@ -1,11 +1,11 @@
 # Recap: From $F=ma$ to Quantum Fields
 
-This page retraces the route from Newton's second law to quantum field theory in 21 steps. Each step is one of four kinds, and every step uses only the steps before it.
+This page retraces the route from Newton's second law to quantum field theory in 27 steps. After step 16 the route splits into three branches, for fields of spin 0, ½ and 1. Each step is one of four kinds, and every step uses only the steps before it.
 
 - A **classical** step rewrites $F=ma$ in a new form without adding any physics.
 - An **empirical** step brings in a measured fact. There is one, the de Broglie relations, which carry Planck's constant $\hbar$.
 - A **derived** step follows from earlier steps by calculation.
-- A **postulate** is assumed rather than derived. There are two, steps 14 and 19.
+- A **postulate** is assumed rather than derived. The correspondence rule (step 14) is one, and each branch adds its own quantization rule (steps 19, 23 and 27).
 
 We keep $\hbar$ explicit because it marks where the empirical input enters, and we set $c=1$ in the field steps.
 
@@ -16,10 +16,19 @@ flowchart TD
   C["11–13 p̂ = −iħ∂ₓ and [x̂, p̂] = iħ<br/>(derived)"]
   D["14 Correspondence rule<br/>(postulate)"]
   E["15–16 Schrödinger equation, quantum oscillator<br/>(derived)"]
-  F["17–18 Classical fields and modes<br/>(classical)"]
-  G["19 Field commutator<br/>(postulate)"]
-  H["20–21 Field quanta and Fock space<br/>(derived)"]
-  A --> B --> C --> D --> E --> F --> G --> H
+  A --> B --> C --> D --> E
+  subgraph S0 ["Spin 0"]
+    F0["17–18 Klein–Gordon field and modes<br/>(classical)"] --> G0["19 Field commutator<br/>(postulate)"] --> H0["20–21 Bosons and Fock space<br/>(derived)"]
+  end
+  subgraph S12 ["Spin ½"]
+    F1["22 Dirac field and spinor modes<br/>(classical)"] --> G1["23 Anticommutator<br/>(postulate)"] --> H1["24 Electrons and positrons<br/>(derived)"]
+  end
+  subgraph S1 ["Spin 1"]
+    F2["25–26 Maxwell field, gauge, polarizations<br/>(classical)"] --> G2["27 Photons<br/>(postulate)"]
+  end
+  E --> F0
+  E --> F1
+  E --> F2
 ```
 
 ## Classical mechanics without new postulates
@@ -193,23 +202,31 @@ The continuous classical energy of step 9 has become a ladder with equal spacing
 
 ## Fields
 
-### 17. Classical fields
+A field assigns a quantity to every point of space and time. One way to picture a field is as the continuum limit of a lattice of coupled oscillators, with one degree of freedom at each point. Its dynamics come from a Lagrangian density $\mathcal L$ and the action $S=\int\mathcal L\,d^4x$, in the same way that steps 3 and 4 gave a particle's dynamics. How a field's components transform under Lorentz transformations sets its spin, and the route now splits into three branches: a scalar field for spin 0, a spinor field for spin ½, and a vector field for spin 1. [Action and Lagrangians](qft-action.md) builds all three Lagrangians.
 
-A field assigns a quantity to every point of space and time. It can be a scalar $\phi(\mathbf x,t)$, a vector $A_\mu(\mathbf x,t)$, or a spinor $\psi(\mathbf x,t)$. One way to picture a field is as the continuum limit of a lattice of coupled oscillators, with one degree of freedom at each point. Its dynamics come from a Lagrangian density $\mathcal L(\phi,\partial_\mu\phi)$ and the action $S=\int\mathcal L\,d^4x$, in the same way that steps 3 and 4 gave a particle's dynamics. For the free scalar field, $\mathcal L=\tfrac12(\partial_\mu\phi)(\partial^\mu\phi)-\tfrac{m^2}{2\hbar^2}\phi^2$, and varying $S$ gives the Klein–Gordon equation
+## Where the field equations come from
+
+Each branch's Lagrangian is chosen so that varying it reproduces a field equation found earlier.
+
+- **Klein–Gordon.** Substituting the operators of steps 11 and 12 into the relativistic relation $E^2=p^2+m^2$ gives $(\Box+m^2/\hbar^2)\phi=0$. [Relativistic QM](relativistic-qm.md#_2-from-an-energy-rule-to-a-wave-equation) makes this substitution.
+- **Dirac.** Dirac looked for an equation first order in time whose square is Klein–Gordon. That requires matrices with $\{\gamma^\mu,\gamma^\nu\}=2g^{\mu\nu}$, which act on four-component spinors. [Relativistic QM](relativistic-qm.md#_6-dirac-s-idea-an-energy-rule-that-isn-t-squared) builds them.
+- **Maxwell.** Maxwell's equations are already Lorentz invariant, and in four-vector form they read $\partial_\mu F^{\mu\nu}=J^\nu$. [Special Relativity](special-relativity.md#maxwell-s-equations-in-four-vector-form) writes them this way.
+
+## Spin 0: the scalar field
+
+### 17. The Klein–Gordon field
+
+For a real scalar field $\phi(\mathbf x,t)$, $\mathcal L=\tfrac12(\partial_\mu\phi)(\partial^\mu\phi)-\tfrac{m^2}{2\hbar^2}\phi^2$, and varying $S$ gives the Klein–Gordon equation
 
 $$\left(\Box+\frac{m^2}{\hbar^2}\right)\phi=0.$$
 
-[Action and Lagrangians](qft-action.md) builds these Lagrangians.
-
 ### 18. Modes
 
-A free field obeys a linear wave equation, so any solution is a sum of independent normal modes. In open space these are plane waves $e^{i(\mathbf k\cdot\mathbf x-\omega_k t)}$, and in a box they are standing waves. Each mode is labeled by its wave vector $\mathbf k$, which corresponds to momentum $\hbar\mathbf k$, by its frequency $\omega_k$, and by its polarization or spin. Each mode is a pattern $u_k(\mathbf x)$ spread over all of space with a single time-dependent amplitude $q_k(t)$:
+A free field obeys a linear wave equation, so any solution is a sum of independent normal modes. In open space these are plane waves $e^{i(\mathbf k\cdot\mathbf x-\omega_k t)}$, and in a box they are standing waves. Each mode is labeled by its wave vector $\mathbf k$, which corresponds to momentum $\hbar\mathbf k$, and has frequency $\omega_k$. Each mode is a pattern $f_k(\mathbf x)$ spread over all of space with a single time-dependent amplitude $q_k(t)$:
 
-$$\phi(\mathbf x,t)=\sum_k q_k(t)\,u_k(\mathbf x).$$
+$$\phi(\mathbf x,t)=\sum_k q_k(t)\,f_k(\mathbf x).$$
 
 Expanding in modes is a change of basis, from labeling the field by points to labeling it by wave vectors. [Fields and Quanta](qft.md#_2-a-classical-field-and-its-modes) introduces modes with pictures.
-
-## Quantizing the field
 
 ### 19. The field commutator
 
@@ -229,7 +246,7 @@ We call this quantization local because step 19 imposes the algebra point by poi
 
 ### 21. Quantizing mode by mode
 
-To separate the oscillators, change to the mode basis of step 18. Take real, orthonormal modes with $\int u_k u_{k'}\,d^3x=\delta_{kk'}$, such as standing waves in a box. The step-19 commutator then becomes one oscillator commutator per mode,
+To separate the oscillators, change to the mode basis of step 18. Take real, orthonormal modes with $\int f_k f_{k'}\,d^3x=\delta_{kk'}$, such as standing waves in a box. The step-19 commutator then becomes one oscillator commutator per mode,
 
 $$[\hat q_k,\hat\pi_{k'}]=i\hbar\,\delta_{kk'},$$
 
@@ -240,11 +257,11 @@ $$\hat H=\sum_k\left(\frac{\hat\pi_k^2}{2}+\frac{\omega_k^2\hat q_k^2}{2}\right)
 <details>
 <summary>The change of basis</summary>
 
-Define $\hat q_k=\int u_k\hat\phi\,d^3x$ and $\hat\pi_k=\int u_k\hat\pi\,d^3x$. The delta function of step 19 collapses the double integral,
+Define $\hat q_k=\int f_k\hat\phi\,d^3x$ and $\hat\pi_k=\int f_k\hat\pi\,d^3x$. The delta function of step 19 collapses the double integral,
 
-$$[\hat q_k,\hat\pi_{k'}]=i\hbar\int u_k u_{k'}\,d^3x=i\hbar\,\delta_{kk'}.$$
+$$[\hat q_k,\hat\pi_{k'}]=i\hbar\int f_k f_{k'}\,d^3x=i\hbar\,\delta_{kk'}.$$
 
-Substituting $\hat\phi=\sum_k\hat q_k u_k$ and $\hat\pi=\sum_k\hat\pi_k u_k$ into $\hat H$, orthonormality turns $\int\hat\pi^2$ into $\sum_k\hat\pi_k^2$ and $\int\hat\phi^2$ into $\sum_k\hat q_k^2$. Integrating the gradient term by parts and using $-\nabla^2u_k=|\mathbf k|^2u_k$ gives $\sum_k|\mathbf k|^2\hat q_k^2$.
+Substituting $\hat\phi=\sum_k\hat q_k f_k$ and $\hat\pi=\sum_k\hat\pi_k f_k$ into $\hat H$, orthonormality turns $\int\hat\pi^2$ into $\sum_k\hat\pi_k^2$ and $\int\hat\phi^2$ into $\sum_k\hat q_k^2$. Integrating the gradient term by parts and using $-\nabla^2f_k=|\mathbf k|^2f_k$ gives $\sum_k|\mathbf k|^2\hat q_k^2$.
 
 </details>
 
@@ -254,7 +271,57 @@ $$\hat H=\sum_k\hbar\omega_k\left(\hat a_k^\dagger\hat a_k+\tfrac12\right),\qqua
 
 The sum of the constants $\tfrac12\hbar\omega_k$ diverges, and we measure energies from the vacuum so that it drops out.
 
-Each step up a mode's ladder adds energy $\hbar\omega_k$. **A particle is a quantum of a mode.** It carries the energy $\hbar\omega_k$ and the spin or polarization of its mode. The vacuum $|0\rangle$ contains no quanta, $\hat a_k^\dagger$ creates one, and $\hat a_k$ removes one. We call the space of states with any number of quanta in each mode Fock space, and this structure is free quantum field theory. [Field Quantization](field-quantization.md) carries out the same construction with plane waves, which give each quantum the definite momentum $\hbar\mathbf k$, and then for the Dirac field, where anticommutators replace commutators.
+Each step up a mode's ladder adds energy $\hbar\omega_k$. **A particle is a quantum of a mode.** The vacuum $|0\rangle$ contains no quanta, $\hat a_k^\dagger$ creates one, and $\hat a_k$ removes one. We call the space of states with any number of quanta in each mode Fock space. [Field Quantization](field-quantization.md) carries out the same construction with plane waves, which give each quantum the definite momentum $\hbar\mathbf k$.
+
+## Spin ½: the Dirac field
+
+### 22. The Dirac field
+
+The Dirac field $\psi(\mathbf x,t)$ has four complex components. Its Lagrangian $\mathcal L=\bar\psi(i\hbar\gamma^\mu\partial_\mu-m)\psi$ gives the Dirac equation
+
+$$(i\hbar\gamma^\mu\partial_\mu-m)\psi=0.$$
+
+For each momentum $\mathbf p$ it has two positive-energy solutions $u_s(p)\,e^{-ip\cdot x/\hbar}$ and two negative-energy solutions $v_s(p)\,e^{+ip\cdot x/\hbar}$, with spin label $s=1,2$. [The Dirac Equation](dirac-equation.md) develops them.
+
+### 23. The anticommutator
+
+Promoting the mode coefficients to operators gives $\hat\psi=\sum_{\mathbf p,s}\big(\hat a_s(\mathbf p)\,u_s\,e^{-ip\cdot x/\hbar}+\hat b_s^\dagger(\mathbf p)\,v_s\,e^{+ip\cdot x/\hbar}\big)$, up to normalization. With the commutators of step 19, the $\hat b$ quanta would carry negative energy, and the energy would have no lower bound. Anticommutators fix the sign,
+
+$$\{\hat a_s(\mathbf p),\hat a_{s'}^\dagger(\mathbf p')\}=\{\hat b_s(\mathbf p),\hat b_{s'}^\dagger(\mathbf p')\}=\delta_{ss'}\delta_{\mathbf p\mathbf p'},$$
+
+with all other anticommutators zero. No earlier step supplies them, so this is the postulate of this branch.
+
+### 24. Electrons and positrons
+
+The Hamiltonian becomes
+
+$$\hat H=\sum_{\mathbf p,s}E_p\left(\hat a_s^\dagger\hat a_s+\hat b_s^\dagger\hat b_s\right),\qquad E_p=\sqrt{|\mathbf p|^2+m^2},$$
+
+after dropping a constant. $\hat a^\dagger$ creates a particle and $\hat b^\dagger$ an antiparticle of the same mass and opposite charge, the electron and the positron. Because $(\hat a_s^\dagger)^2=0$, each mode holds at most one quantum, which is the Pauli exclusion principle. [Field Quantization](field-quantization.md#the-spinor-field) works this through.
+
+## Spin 1: the Maxwell field
+
+### 25. The Maxwell field
+
+The potential $A^\mu(\mathbf x,t)$ has the Lagrangian $\mathcal L=-\tfrac14F_{\mu\nu}F^{\mu\nu}$ with $F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu$, and varying $S$ gives Maxwell's equations without sources,
+
+$$\partial_\mu F^{\mu\nu}=0.$$
+
+### 26. Gauge and polarizations
+
+Shifting $A_\mu\to A_\mu+\partial_\mu\chi$ leaves $F_{\mu\nu}$ unchanged, so not every component of $A^\mu$ is physical. In the Lorenz gauge $\partial_\mu A^\mu=0$ each component obeys $\Box A^\mu=0$, the equation of step 17 with $m=0$, so $\omega_k=|\mathbf k|$. Of the four polarizations $\varepsilon^\mu$ of each plane wave, only the two transverse to $\mathbf k$ are physical.
+
+### 27. Photons
+
+Quantizing the two transverse polarizations as in steps 19 to 21 gives
+
+$$\hat H=\sum_{\mathbf k}\sum_{\lambda=1}^{2}\hbar\omega_k\,\hat c_\lambda^\dagger(\mathbf k)\hat c_\lambda(\mathbf k),\qquad [\hat c_\lambda(\mathbf k),\hat c_{\lambda'}^\dagger(\mathbf k')]=\delta_{\lambda\lambda'}\delta_{\mathbf k\mathbf k'}.$$
+
+Each quantum is a photon, massless and with two polarizations. Gauge freedom means step 19 cannot be applied to $A^\mu$ directly, so the commutator for the physical components is the postulate of this branch. [Quantum Electrodynamics](qed.md#quantizing-the-photon-field) quantizes all four components and removes the extra two.
+
+## Spin and statistics
+
+In all three branches a particle is a quantum of a mode. The integer-spin fields use commutators, so any number of quanta can share a mode and the particles are bosons. The spin-½ field uses anticommutators, so each mode holds at most one quantum and the particles are fermions.
 
 ---
 
