@@ -5,6 +5,7 @@ metadata:
   node_type: memory
   type: reference
   originSessionId: 7a9bd30a-4fc0-4234-9e80-c0c25cc1e198
+  modified: 2026-12-01T04:47:52.092Z
 ---
 
 A knowledge base of what the Phyz docs (`docs/*.md`) already explain, so new content can link to existing explanations instead of repeating them. The full line-by-line analysis (math-level audit, silent logic gaps) lives in `SITE-AUDIT.md` at the repo root; this file is the quick-reference source of truth.
@@ -111,6 +112,8 @@ Unusual notation is still glossed inline at first use in the main text (e.g. bra
 | Yukawa coupling / gauge-boson masses (m_W, m_Z) | `higgs-mechanism.md` |
 
 ## Open gaps (know before writing new content)
+
+- **Planned qft.md rewrite (decided 2026-12-01):** qft.md §5 currently assumes a quantum oscillator per mode. The user wants it rewritten in the direction `recap-qft.md` uses: postulate the equal-time field commutator, which makes operators at different points commute, then derive the per-mode commutators by changing to the mode basis. Until then the two pages start from different postulates, and the recap deliberately doesn't add a sentence calling them equivalent.
 
 - **Main sequence complete**: QCD and Standard Model are filled. Confinement is explained qualitatively, not derived. Earlier pages forward-reference them (confinement, full particle content) — these are the highest-value missing content. `higgs-mechanism.md` is now filled: it derives the W/Z masses (deferred from WI/electroweak) and the Yukawa fermion masses.
 - **Explicitly "given without proof"** (deferred by design): massive-vector propagator (`weak-interaction.md`), helicity↔chirality statement (`weak-interaction.md`), LSZ reduction (`perturbation-theory.md` footnote), general spin–statistics theorem (`qft.md`/`field-quantization.md`).

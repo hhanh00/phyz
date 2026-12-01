@@ -4,3 +4,4 @@
 - [Prose style](phyz-prose-style.md) — no over-explaining, no stilted phrasing, rewrite ambiguous sentences instead of adding prose
 - [Terminology](phyz-terminology.md) — "term"/explicit descriptions, not "branch", for positive/negative-frequency solution parts
 - [Content coverage](phyz-content-coverage.md) — per-page scope, term→first-definition map, conventions, and open gaps; source before adding content to avoid duplicate explanations
+- [Recap edits](phyz-recap-edits.md) — recap pages: terse, keep existing tone, brief boxes only
